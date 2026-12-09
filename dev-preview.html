@@ -34,7 +34,7 @@
           errors.push(id + ' rejection: ' + (e.reason && e.reason.message ? e.reason.message : e.reason));
         });
         if (id.charAt(0) === 'm') {
-          f.style.height = Math.min(6000, d.documentElement.scrollHeight) + 'px';
+          f.style.height = '812px';
         }
         if (!f.dataset.reloaded) {
           f.dataset.reloaded = '1';
