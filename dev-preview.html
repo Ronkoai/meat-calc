@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>meat-calc preview (temporary)</title>
+<style>
+  html,body{margin:0;padding:0;background:#ddd8ce;font:12px/1.4 -apple-system,sans-serif}
+  .row{display:flex;gap:0;flex-wrap:wrap;align-items:flex-start}
+  iframe{border:0;display:block;background:#fff}
+  #d1,#d2{width:1280px;height:900px}
+  #m1,#m2{width:375px;height:812px}
+  #errors{position:fixed;right:0;bottom:0;background:#fff;padding:4px;font:10px/1.3 monospace;max-width:320px;white-space:pre-wrap;z-index:9}
+</style>
+</head>
+<body>
+<iframe id="d1" src="./#camping" title="desktop camping"></iframe>
+<iframe id="d2" src="./#cost" title="desktop cost"></iframe>
+<iframe id="m1" src="./#camping" title="mobile camping"></iframe>
+<iframe id="m2" src="./#cost" title="mobile cost"></iframe>
+<pre id="errors">collecting…</pre>
+<script>
+  var errors = [];
+  window.__errors = errors;
+  ['d1','d2','m1','m2'].forEach(function (id) {
+    var f = document.getElementById(id);
+    f.addEventListener('load', function () {
+      try {
+        var w = f.contentWindow, d = f.contentDocument;
+        w.addEventListener('error', function (e) {
+          errors.push(id + ' error: ' + (e.message || e.type) + ' @' + (e.filename || '') + ':' + e.lineno);
+        });
+        w.addEventListener('unhandledrejection', function (e) {
+          errors.push(id + ' rejection: ' + (e.reason && e.reason.message ? e.reason.message : e.reason));
+        });
+        if (id.charAt(0) === 'm') {
+          f.style.height = Math.min(6000, d.documentElement.scrollHeight) + 'px';
+        }
+        if (!f.dataset.reloaded) {
+          f.dataset.reloaded = '1';
+          setTimeout(function () { f.src = f.src; }, 80);
+        }
+      } catch (err) {
+        errors.push(id + ' hook failed: ' + err.message);
+      }
+    });
+  });
+  setInterval(function () {
+    document.getElementById('errors').textContent = 'ERRORS(' + errors.length + '):\n' + (errors.join('\n') || 'none');
+  }, 300);
+</script>
+</body>
+</html>
