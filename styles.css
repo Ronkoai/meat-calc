@@ -730,6 +730,12 @@ input[type="number"], input[type="text"] {
   .brand-text small { font-size: .72rem; }
 }
 
+@media (max-width: 480px) {
+  .sim-table { min-width: 0; font-size: .72rem; }
+  .sim-table th, .sim-table td { padding: 8px 4px; }
+  .sim-table th { font-size: .64rem; letter-spacing: -.02em; }
+}
+
 @media (max-width: 380px) {
   .triple { grid-template-columns: 1fr 1fr; }
   .triple .mini-field:first-child { grid-column: 1 / -1; }
