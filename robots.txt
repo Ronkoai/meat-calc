@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ronkoai.github.io/meat-calc/sitemap.xml
